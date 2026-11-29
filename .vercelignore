@@ -1,0 +1,8 @@
+# Files that belong to the project but should not be served on the public website
+README.md
+CLAUDE.md
+SETUP.md
+.claude
+.github
+.gitignore
+.gitattributes
