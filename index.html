@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Cauce Advisory</title>
-  <meta name="description" content="Cauce Advisory provides independent diligence, credit analysis, and structuring support for investors, fund managers, and companies." />
+  <meta name="description" content="Cauce Advisory provides independent analysis and strategic advice to investors, fund managers, and companies across private markets." />
   <meta name="theme-color" content="#213e53" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%23213e53%22/%3E%3Ctext x=%2232%22 y=%2244%22 font-family=%22Georgia,serif%22 font-size=%2240%22 text-anchor=%22middle%22 fill=%22%23f5f7f0%22%3Ec%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -118,18 +118,24 @@
     }
     .site-header.is-scrolled .wrap { height: 68px; }
 
-    .brand { display: inline-flex; flex-direction: column; text-decoration: none; line-height: 1; }
+    .brand { display: inline-flex; flex-direction: column; align-items: center; text-decoration: none; line-height: 1; }
     .brand-word {
       font-family: var(--serif); font-weight: 400; font-size: 40px; letter-spacing: -.015em;
       transition: font-size .45s var(--ease);
     }
     .brand-sub {
-      font-size: 10px; letter-spacing: .34em; text-transform: uppercase; margin-top: 7px; padding-left: .12em; opacity: .9;
+      font-size: 10px; letter-spacing: .34em; text-transform: uppercase; margin-top: 7px; padding-left: .34em; opacity: .9;
       transition: opacity .3s, margin .45s var(--ease), max-height .45s var(--ease);
       max-height: 14px; overflow: hidden;
     }
     .is-scrolled .brand-word { font-size: 31px; }
     .is-scrolled .brand-sub { margin-top: 5px; font-size: 9px; }
+    /* Wave mark under the wordmark, matching the LinkedIn logo */
+    .brand-wave { display: block; width: 100%; height: 10px; margin-top: 8px; overflow: visible; transition: margin .45s var(--ease), height .45s var(--ease); }
+    .brand-wave path { fill: none; stroke-width: .75; vector-effect: non-scaling-stroke; }
+    .brand-wave .w-soft { stroke: rgba(196, 212, 212, .6); }
+    .brand-wave .w-coral { stroke: #cc6f4c; stroke-width: 1.25; }
+    .is-scrolled .brand-wave { margin-top: 5px; height: 8px; }
 
     .nav { display: flex; align-items: center; gap: 6px; }
     .nav a.link {
@@ -390,6 +396,7 @@
     .expertise h2, .name h2, .name .quote { font-weight: 400; }
     .cards { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(32px, 4vw, 56px); }
     .card { position: relative; padding: 30px 0 52px; }
+    .card-wide { grid-column: 1 / -1; }
     .card .num { font-size: 11px; letter-spacing: .16em; margin-bottom: 22px; }
     .card h3 { margin-bottom: 16px; font-weight: 400; }
     .card p { font-size: 15px; max-width: 46ch; }
@@ -621,6 +628,11 @@
       <a class="brand" href="#top" aria-label="Cauce Advisory, back to top">
         <span class="brand-word">cauce</span>
         <span class="brand-sub">Advisory</span>
+        <svg class="brand-wave" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path class="w-soft" d="M0 3.5 C 20 -0.5, 40 -0.5, 60 3.5 S 100 7.5, 120 3.5" />
+          <path class="w-coral" d="M0 6 C 20 2, 40 2, 60 6 S 100 10, 120 6" />
+          <path class="w-soft" d="M0 8.5 C 20 4.5, 40 4.5, 60 8.5 S 100 12.5, 120 8.5" />
+        </svg>
       </a>
       <nav class="nav" aria-label="Primary">
         <a class="link" href="#expertise" data-spy="expertise">Expertise</a>
@@ -671,10 +683,10 @@
 
       <div class="wrap">
         <div class="hero-copy" data-reveal-group>
-          <p class="eyebrow" data-reveal="fade" style="--d:100ms"><span class="rule"></span>Private credit · Structured finance</p>
+          <p class="eyebrow" data-reveal="fade" style="--d:100ms"><span class="rule"></span>Private markets · Strategy · Capital</p>
           <h1 id="hero-title" data-split="chars" style="--d:250ms">Where capital finds its <em>course.</em></h1>
-          <p class="lede" data-split="words" style="--d:900ms">Institutional-grade credit and fund expertise. Independent analysis.</p>
-          <p class="body" data-reveal="up" style="--d:1250ms">Cauce Advisory provides independent diligence, credit analysis, and structuring support for investors, fund managers, and companies.</p>
+          <p class="lede" data-split="words" style="--d:900ms">Independent advisory for private markets investors, fund managers, and companies.</p>
+          <p class="body" data-reveal="up" style="--d:1250ms">Cauce Advisory provides independent analysis and strategic advice across private markets, bringing institutional-grade expertise to credit, equity, fund, and real-asset decisions.</p>
           <div class="hero-cta" data-reveal="up" style="--d:1450ms">
             <a class="btn" href="#contact">
               Start a conversation
@@ -702,19 +714,21 @@
       </button>
       <div class="marquee-track" aria-hidden="true">
         <div class="marquee-group">
-          <span class="marquee-item">Credit diligence</span><span class="marquee-dot"></span>
+          <span class="marquee-item">Investment diligence</span><span class="marquee-dot"></span>
           <span class="marquee-item it">Fund formation</span><span class="marquee-dot"></span>
           <span class="marquee-item">Transaction structuring</span><span class="marquee-dot"></span>
           <span class="marquee-item it">Capital raising</span><span class="marquee-dot"></span>
+          <span class="marquee-item">Strategic advisory</span><span class="marquee-dot"></span>
           <span class="marquee-item">Energy transition</span><span class="marquee-dot"></span>
           <span class="marquee-item it">Real assets</span><span class="marquee-dot"></span>
           <span class="marquee-item">Natural capital</span><span class="marquee-dot"></span>
         </div>
         <div class="marquee-group">
-          <span class="marquee-item">Credit diligence</span><span class="marquee-dot"></span>
+          <span class="marquee-item">Investment diligence</span><span class="marquee-dot"></span>
           <span class="marquee-item it">Fund formation</span><span class="marquee-dot"></span>
           <span class="marquee-item">Transaction structuring</span><span class="marquee-dot"></span>
           <span class="marquee-item it">Capital raising</span><span class="marquee-dot"></span>
+          <span class="marquee-item">Strategic advisory</span><span class="marquee-dot"></span>
           <span class="marquee-item">Energy transition</span><span class="marquee-dot"></span>
           <span class="marquee-item it">Real assets</span><span class="marquee-dot"></span>
           <span class="marquee-item">Natural capital</span><span class="marquee-dot"></span>
@@ -736,8 +750,8 @@
         <div class="cards">
           <article class="card rule-draw" data-spot data-reveal="up">
             <div class="num">01</div>
-            <h3>Credit diligence &amp; underwriting</h3>
-            <p>Independent diligence on borrowers, assets, and credit portfolios. Analysis of cash flows, downside scenarios, and contractual protections to support your investment team.</p>
+            <h3>Investment diligence &amp; underwriting</h3>
+            <p>Independent diligence on companies, assets, and portfolios across credit and equity. Analysis of cash flows, downside scenarios, and key protections to support your investment team.</p>
           </article>
           <article class="card rule-draw" data-spot data-reveal="up" style="--d:120ms">
             <div class="num">02</div>
@@ -747,12 +761,17 @@
           <article class="card rule-draw" data-spot data-reveal="up">
             <div class="num">03</div>
             <h3>Transaction structuring</h3>
-            <p>Structuring support for complex credit and real-asset transactions, including analysis of financing terms, contractual protections, and stakeholder requirements.</p>
+            <p>Structuring support for complex investments and financings, including analysis of terms, investor protections, and stakeholder requirements.</p>
           </article>
           <article class="card rule-draw" data-spot data-reveal="up" style="--d:120ms">
             <div class="num">04</div>
             <h3>Capital raising support</h3>
             <p>A sharper investment narrative, investor-ready materials, and rigorous preparation for institutional diligence and capital conversations.</p>
+          </article>
+          <article class="card card-wide rule-draw" data-spot data-reveal="up">
+            <div class="num">05</div>
+            <h3>Strategy &amp; advisory</h3>
+            <p>Independent perspective on investment strategy, market entry, and key business decisions.</p>
           </article>
         </div>
       </div>
@@ -766,7 +785,7 @@
             <p class="eyebrow" data-reveal="fade"><span class="rule"></span>02 / Where we focus</p>
             <h2 id="focus-title" data-split="chars">Where our experience runs deepest.</h2>
           </div>
-          <p class="section-intro" data-split="words" style="--d:300ms">Particular depth in the transition to a more resilient economy, grounded in the disciplines of private credit.</p>
+          <p class="section-intro" data-split="words" style="--d:300ms">Particular depth in the transition to a more resilient economy, grounded in the disciplines of private markets investing.</p>
         </div>
       </div>
 
@@ -795,8 +814,8 @@
           </div>
           <div class="sector rule-draw" data-spot data-reveal="up" style="--d:300ms">
             <span class="idx">D</span>
-            <h3>Credit &amp; fund strategy</h3>
-            <p>Lending strategies, fund launches, and complex financings beyond our core sectors.</p>
+            <h3>Private markets strategy</h3>
+            <p>Investment strategies, fund launches, and complex financings beyond our core sectors.</p>
           </div>
         </div>
       </div>
