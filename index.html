@@ -118,18 +118,24 @@
     }
     .site-header.is-scrolled .wrap { height: 68px; }
 
-    .brand { display: inline-flex; flex-direction: column; text-decoration: none; line-height: 1; }
+    .brand { display: inline-flex; flex-direction: column; align-items: center; text-decoration: none; line-height: 1; }
     .brand-word {
       font-family: var(--serif); font-weight: 400; font-size: 40px; letter-spacing: -.015em;
       transition: font-size .45s var(--ease);
     }
     .brand-sub {
-      font-size: 10px; letter-spacing: .34em; text-transform: uppercase; margin-top: 7px; padding-left: .12em; opacity: .9;
+      font-size: 10px; letter-spacing: .34em; text-transform: uppercase; margin-top: 7px; padding-left: .34em; opacity: .9;
       transition: opacity .3s, margin .45s var(--ease), max-height .45s var(--ease);
       max-height: 14px; overflow: hidden;
     }
     .is-scrolled .brand-word { font-size: 31px; }
     .is-scrolled .brand-sub { margin-top: 5px; font-size: 9px; }
+    /* Wave mark under the wordmark, matching the LinkedIn logo */
+    .brand-wave { display: block; width: 100%; height: 10px; margin-top: 8px; overflow: visible; transition: margin .45s var(--ease), height .45s var(--ease); }
+    .brand-wave path { fill: none; stroke-width: 1.1; vector-effect: non-scaling-stroke; }
+    .brand-wave .w-soft { stroke: rgba(196, 212, 212, .6); }
+    .brand-wave .w-coral { stroke: #cc6f4c; stroke-width: 1.8; }
+    .is-scrolled .brand-wave { margin-top: 5px; height: 8px; }
 
     .nav { display: flex; align-items: center; gap: 6px; }
     .nav a.link {
@@ -622,6 +628,11 @@
       <a class="brand" href="#top" aria-label="Cauce Advisory, back to top">
         <span class="brand-word">cauce</span>
         <span class="brand-sub">Advisory</span>
+        <svg class="brand-wave" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path class="w-soft" d="M0 3.5 C 20 -0.5, 40 -0.5, 60 3.5 S 100 7.5, 120 3.5" />
+          <path class="w-coral" d="M0 6 C 20 2, 40 2, 60 6 S 100 10, 120 6" />
+          <path class="w-soft" d="M0 8.5 C 20 4.5, 40 4.5, 60 8.5 S 100 12.5, 120 8.5" />
+        </svg>
       </a>
       <nav class="nav" aria-label="Primary">
         <a class="link" href="#expertise" data-spy="expertise">Expertise</a>
