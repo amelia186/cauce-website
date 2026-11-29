@@ -535,7 +535,9 @@
     .form .btn[disabled] { opacity: .6; cursor: progress; }
     .form .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
     .form-success:focus { outline: none; }
-    .form.is-sent .field, .form.is-sent .form-actions { display: none; }
+    .form-note { grid-column: 1 / -1; margin: 0; font-size: 13px; line-height: 1.5; color: rgba(245,247,240,.8); }
+    .form-note a { color: inherit; text-underline-offset: 3px; }
+    .form.is-sent .field, .form.is-sent .form-actions, .form.is-sent .form-note { display: none; }
     .form.is-sent .form-success { display: block; animation: rise .7s var(--ease-out); }
     @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
 
@@ -918,7 +920,8 @@
                   <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4"/></svg>
                 </button>
               </div>
-              <p class="form-error" role="alert">Sorry, your message didn’t go through. Please try again, or email <a href="mailto:amelia@cauceadvisory.com">amelia@cauceadvisory.com</a>.</p>
+              <p class="form-note">We use your details only to reply to you. Please don’t include confidential information. See our <a href="/privacy.html">Privacy Policy</a>.</p>
+              <p class="form-error" role="alert">Sorry, your message didn’t go through. Please try again in a few minutes.</p>
               <p class="sr-only" id="form-status" aria-live="polite"></p>
               <div class="form-success" tabindex="-1">
                 <h3>Thank you. Your message is on its way.</h3>
@@ -964,7 +967,7 @@
       </div>
       <div class="gradient-divider"></div>
       <div class="footer-bottom">
-        <span>© 2026 Cauce Advisory</span>
+        <span>© 2026 Cauce Advisory · <a href="/privacy.html">Privacy Policy</a></span>
         <a class="to-top" href="#top">Back to top
           <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 14V3M4 7l4-4 4 4" stroke="currentColor" stroke-width="1.4"/></svg>
         </a>
