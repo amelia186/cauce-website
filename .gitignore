@@ -1,0 +1,10 @@
+node_modules
+.env*
+.vercel
+.DS_Store
+.playwright-mcp
+.claude/setup-progress.md
+# Office temporary lock files (e.g. ~$README.md)
+~$*
+Thumbs.db
+desktop.ini
